@@ -1,0 +1,112 @@
+// USING PROCEDURE
+
+PROCEDURE dot_product(v1, v2 : ARRAY[100] OF REAL, m : INTEGER, VAR ps : REAL)
+VAR
+    i : INTEGER
+
+BEGIN
+    ps ← 0
+
+    FOR i FROM 0 TO m - 1 DO
+        ps ← ps + v1[i] * v2[i]
+    END_FOR
+END
+
+
+ALGORITHM Orthogonal_Vectors
+
+VAR
+    n, m : INTEGER
+    i, k : INTEGER
+    v1, v2 : ARRAY[100] OF REAL
+    ps : REAL
+
+BEGIN
+    Write("Enter number of vector pairs:")
+    Read(n)
+
+    FOR k FROM 1 TO n DO
+
+        Write("Enter the size of the vectors:")
+        Read(m)
+
+        Write("Fill the first vector:")
+        FOR i FROM 0 TO m - 1 DO
+            Read(v1[i])
+        END_FOR
+
+        Write("Fill the second vector:")
+        FOR i FROM 0 TO m - 1 DO
+            Read(v2[i])
+        END_FOR
+
+        dot_product(v1, v2, m, ps)
+
+        IF ps = 0 THEN
+            Write("The vectors are orthogonal")
+        ELSE
+            Write("The vectors are not orthogonal")
+        END_IF
+
+    END_FOR
+END
+
+
+
+
+// USING FUNCTION
+
+
+FUNCTION dot_product(v1, v2 : ARRAY[100] OF REAL, m : INTEGER) : REAL
+VAR
+    i : INTEGER
+    ps : REAL
+
+BEGIN
+    ps ← 0
+
+    FOR i FROM 0 TO m - 1 DO
+        ps ← ps + v1[i] * v2[i]
+    END_FOR
+
+    RETURN ps
+END
+
+
+ALGORITHM Orthogonal_Vectors_Function
+
+VAR
+    n, m : INTEGER
+    i, k : INTEGER
+    v1, v2 : ARRAY[100] OF REAL
+    ps : REAL
+
+BEGIN
+    Write("Enter number of pairs:")
+    Read(n)
+
+    FOR k FROM 1 TO n DO
+
+        Write("Enter size of vectors:")
+        Read(m)
+
+        Write("Fill the first vector:")
+        FOR i FROM 0 TO m - 1 DO
+            Read(v1[i])
+        END_FOR
+
+        Write("Fill second vector:")
+        FOR i FROM 0 TO m - 1 DO
+            Read(v2[i])
+        END_FOR
+
+        ps ← dot_product(v1, v2, m)
+
+        IF ps = 0 THEN
+            Write("The vectors are orthogonal")
+        ELSE
+            Write("The vectors are not orthogonal")
+        END_IF
+
+    END_FOR
+END

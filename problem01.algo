@@ -1,0 +1,60 @@
+ALGORITHM Sum_Distinct_Elements
+VAR
+    set1, set2 : ARRAY[100] OF INTEGER
+    n1, n2 : INTEGER
+    i, j : INTEGER
+    found : BOOLEAN
+    sum : INTEGER
+
+BEGIN
+    sum ← 0
+
+    Write("Enter size of set1:")
+    Read(n1)
+
+    Write("Enter elements of set1:")
+    FOR i FROM 0 TO n1 - 1 DO
+        Read(set1[i])
+    END_FOR
+
+    Write("Enter size of set2:")
+    Read(n2)
+
+    Write("Enter elements of set2:")
+    FOR i FROM 0 TO n2 - 1 DO
+        Read(set2[i])
+    END_FOR
+
+    // elements in set1 but not in set2
+    FOR i FROM 0 TO n1 - 1 DO
+        found ← FALSE
+
+        FOR j FROM 0 TO n2 - 1 DO
+            IF set1[i] = set2[j] THEN
+                found ← TRUE
+            END_IF
+        END_FOR
+
+        IF found = FALSE THEN
+            sum ← sum + set1[i]
+        END_IF
+    END_FOR
+
+    // elements in set2 but not in set1
+
+    FOR i FROM 0 TO n2 - 1 DO
+        found ← FALSE
+
+        FOR j FROM 0 TO n1 - 1 DO
+            IF set2[i] = set1[j] THEN
+                found ← TRUE
+            END_IF
+        END_FOR
+
+        IF found = FALSE THEN
+            sum ← sum + set2[i]
+        END_IF
+    END_FOR
+
+    Write("Sum = ", sum)
+END
