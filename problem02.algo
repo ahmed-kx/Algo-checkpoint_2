@@ -13,7 +13,7 @@ BEGIN
 END
 
 
-ALGORITHM Orthogonal_Vectors
+ALGORITHM Dot_product
 
 VAR
     n, m : INTEGER
@@ -73,7 +73,7 @@ BEGIN
 END
 
 
-ALGORITHM Orthogonal_Vectors_Function
+ALGORITHM Dot_product
 
 VAR
     n, m : INTEGER
